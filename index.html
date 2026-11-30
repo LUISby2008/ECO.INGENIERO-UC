@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eco-Ingeniero 2D | Proyecto Unidad 4</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-wrapper">
+    <!-- Barra Superior (HUD) -->
+    <header class="hud">
+      <div class="hud-left">
+        <span class="badge-role">👷 ING.</span>
+        <span id="hud-player-name">Estudiante_UC</span>
+        <div class="lives-box" id="hud-lives">❤️❤️❤️</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="stat-pill">⏱️ <span id="hud-timer">00:00</span></div>
+        <div class="stat-pill">♻️ Meta: <span id="hud-progress">0 / 12</span></div>
+        <div class="stat-pill score-pill">🏆 <span id="hud-score">0</span> pts</div>
+      </div>
+
+      <div class="hud-right">
+        <div id="carried-badge" class="carried-empty">Manos vacías</div>
+        <button id="btn-pause" class="btn-icon" title="Pausar juego">⏸️</button>
+      </div>
+    </header>
+
+    <!-- Escenario 2D -->
+    <main class="canvas-container">
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+      <div id="toast-msg" class="toast hidden"></div>
+
+      <!-- Pantalla Inicial: Registro de Nombre -->
+      <div id="modal-start" class="modal-overlay">
+        <div class="modal-card">
+          <h1>👷 Ingeniero_Ecologico</h1>
+          <p class="subtitle">Recoge los residuos del mapa y deposítalos en el tacho de color correcto.</p>
+          <div class="controls-guide">
+            <span>⬅️➡️ <b>A / D</b> Moverse</span>
+            <span>⬆️⬇️ <b>W / S</b> Escaleras</span>
+            <span>🆙 <b>Espacio</b> Saltar</span>
+            <span>🗑️ <b>Q</b> Soltar objeto</span>
+          </div>
+          <label for="input-player-name">Nombre del Ingeniero(a):</label>
+          <input type="text" id="input-player-name" maxlength="18" placeholder="Ej. Diego_Huancayo" />
+          <button id="btn-start" class="btn-primary">¡Iniciar Misión!</button>
+        </div>
+      </div>
+
+      <!-- Pantalla de Pausa -->
+      <div id="modal-pause" class="modal-overlay hidden">
+        <div class="modal-card">
+          <h2>⏸️ Juego en Pausa</h2>
+          <p>Tómate un respiro y revisa los colores de cada tacho abajo.</p>
+          <div class="modal-actions">
+            <button id="btn-resume" class="btn-primary">Continuar</button>
+            <button id="btn-restart-pause" class="btn-secondary">Reiniciar Nivel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantalla de Fin de Nivel (Victoria o Game Over) -->
+      <div id="modal-gameover" class="modal-overlay hidden">
+        <div class="modal-card">
+          <h2 id="gameover-title">🎉 ¡Nivel Completado!</h2>
+          <p id="gameover-msg">Excelente gestión ambiental en obra.</p>
+          <div class="final-stats">
+            <div>Puntaje Final: <strong id="final-score">0</strong></div>
+            <div>Tiempo Total: <strong id="final-time">00:00</strong></div>
+          </div>
+          <button id="btn-restart-over" class="btn-primary">Jugar de Nuevo</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Guía Visual de los 6 Tachos -->
+    <footer class="bins-legend">
+      <div class="bin-tag" style="--bin-color:#e53935;">🔴 Rojo: Electrónicos (Celular, pila, foco)</div>
+      <div class="bin-tag" style="--bin-color:#fb8c00;">🟠 Naranja: Plástico (Botella, bolsa)</div>
+      <div class="bin-tag" style="--bin-color:#fdd835; color:#222;">🟡 Amarillo: Metal (Lata, aerosol)</div>
+      <div class="bin-tag" style="--bin-color:#43a047;">🟢 Verde: Vidrio (Botella verde, frasco)</div>
+      <div class="bin-tag" style="--bin-color:#1e88e5;">🔵 Azul: Papel/Cartón (Caja, diario)</div>
+      <div class="bin-tag" style="--bin-color:#546e7a;">⚫ Gris: Orgánico (Plátano, manzana)</div>
+    </footer>wd
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

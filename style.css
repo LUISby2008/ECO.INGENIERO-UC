@@ -1,0 +1,296 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+}
+
+body {
+  background: linear-gradient(135deg, #1b2838 0%, #2c4a52 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  color: #fff;
+}
+
+.game-wrapper {
+  width: 100%;
+  max-width: 980px;
+  background: #16222f;
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  border: 3px solid #355c7d;
+}
+
+/* HUD Superior */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 18px;
+  background: #101923;
+  border-bottom: 2px solid #2b455e;
+}
+
+.hud-left, .hud-center, .hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge-role {
+  background: #f59e0b;
+  color: #111;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+#hud-player-name {
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.lives-box {
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}
+
+.stat-pill {
+  background: #1e2f42;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid #334e68;
+}
+
+.score-pill {
+  color: #fde047;
+  border-color: #ca8a04;
+}
+
+.carried-empty, .carried-active {
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.carried-empty {
+  background: #243447;
+  color: #94a3b8;
+}
+
+.carried-active {
+  background: #fef08a;
+  color: #1e293b;
+  animation: pulseBadge 1.2s infinite alternate;
+}
+
+@keyframes pulseBadge {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+.btn-icon {
+  background: #2b455e;
+  border: none;
+  color: #fff;
+  font-size: 1.1rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-icon:hover {
+  background: #3d6285;
+}
+
+/* Contenedor Canvas */
+.canvas-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #7dd3fc;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* Mensaje flotante de acierto/error */
+.toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.25s ease;
+}
+
+.toast.ok {
+  background: #16a34a;
+  color: #fff;
+}
+
+.toast.err {
+  background: #dc2626;
+  color: #fff;
+}
+
+/* Ventanas Modales */
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 19, 28, 0.82);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.modal-card {
+  background: #1b2a3a;
+  border: 2px solid #48759e;
+  border-radius: 16px;
+  padding: 26px 30px;
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.modal-card h1, .modal-card h2 {
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.controls-guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #121d28;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+}
+
+.modal-card label {
+  display: block;
+  text-align: left;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #94a3b8;
+}
+
+.modal-card input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid #355c7d;
+  background: #0f172a;
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 16px;
+  outline: none;
+}
+
+.modal-card input:focus {
+  border-color: #38bdf8;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 11px 22px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #22c55e, #15803d);
+  color: #fff;
+  width: 100%;
+}
+
+.btn-secondary {
+  background: #334155;
+  color: #fff;
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.final-stats {
+  background: #121d28;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 14px 0 18px;
+  display: flex;
+  justify-content: space-around;
+  font-size: 1.05rem;
+}
+
+/* Leyenda inferior de tachos */
+.bins-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: #0e1620;
+  border-top: 2px solid #2b455e;
+}
+
+.bin-tag {
+  background: var(--bin-color);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
